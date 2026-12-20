@@ -76,43 +76,6 @@ a, button, [onclick], .hoverable, #logo-page-header span {
   position: relative;
 }
 
-/* --- 3b. RSVP SECTION --- */
-#rsvp-section {
-  padding: 80px 0 0;
-  box-sizing: border-box;
-  height: 100vh;
-  height: 100dvh;
-  background: transparent;
-  overflow: hidden;
-}
-#rsvp-link {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-#rsvp-bounce-link {
-  position: absolute;
-  top: 0; left: 0;
-  display: block;
-  width: clamp(130px, 18vw, 320px);
-  z-index: 2;
-  will-change: transform;
-}
-#rsvp-bounce {
-  display: block;
-  width: 100%;
-  height: auto;
-  user-select: none;
-  -webkit-user-drag: none;
-}
-#rsvp-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-}
-
 /* --- 4. WORKS SECTION --- */
 #works-section {
   padding: 0;
@@ -253,6 +216,13 @@ a, button, [onclick], .hoverable, #logo-page-header span {
   transition: color 0.2s ease;
 }
 .exhibition-info a:hover { color: #00ff00; }
+
+.exhibition-block {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 90px;
+}
 
 /* --- 7b. EXHIBITION LIGHTBOX --- */
 .exhibition-image { cursor: none; }
@@ -766,22 +736,12 @@ a, button, [onclick], .hoverable, #logo-page-header span {
 <!-- TOP BAR -->
 <div id="top">
   <div id="logo"><img src="assets/Logo/logo4k.svg" alt="4K Logo"></div>
-  <div><span id="link-rsvp" class="hoverable">RSVP</span> &nbsp; <span id="link-works" class="hoverable">Works</span> &nbsp; <span id="link-exhibitions" class="hoverable">Exhibitions</span> &nbsp; <span id="link-cellula" class="hoverable">Cellula</span> &nbsp; <span id="link-about" class="hoverable">About</span> &nbsp; <span id="link-contact" class="hoverable">Contact</span></div>
+  <div><span id="link-works" class="hoverable">Works</span> &nbsp; <span id="link-exhibitions" class="hoverable">Exhibitions</span> &nbsp; <!-- HIDDEN FOR NOW: <span id="link-cellula" class="hoverable">Cellula</span> &nbsp; --><span id="link-about" class="hoverable">About</span> &nbsp; <span id="link-contact" class="hoverable">Contact</span></div>
 </div>
 
 <!-- MAIN CONTAINER -->
 <div id="main-container">
 
-  <!-- RSVP SECTION -->
-  <div id="rsvp-section" class="section">
-    <a id="rsvp-link" class="hoverable" href="https://www.eventbrite.com/e/4k-oh-i-thought-nothing-could-go-wrong-tickets-2005501525048?utm_campaign=social&amp;utm_content=attendeeshare&amp;utm_medium=discovery&amp;utm_term=es1-listing-t&amp;aff=ebdsshcopyurl" target="_blank" rel="noopener noreferrer" aria-label="Get tickets: Oh, I Thought Nothing Could Go Wrong">
-      <img id="rsvp-image" fetchpriority="high" decoding="async" src="assets/Images/rsvp.webp" alt="4K &amp; Local Service present: Oh, I Thought Nothing Could Go Wrong, BiM Milano, 11/12">
-    </a>
-    <a id="rsvp-bounce-link" class="hoverable" href="https://www.eventbrite.com/e/4k-oh-i-thought-nothing-could-go-wrong-tickets-2005501525048?utm_campaign=social&amp;utm_content=attendeeshare&amp;utm_medium=discovery&amp;utm_term=es1-listing-t&amp;aff=ebdsshcopyurl" target="_blank" rel="noopener noreferrer" aria-label="RSVP - get tickets">
-      <img id="rsvp-bounce" src="assets/Images/rsvp-logo.webp" width="900" height="275" alt="RSVP" draggable="false">
-    </a>
-  </div>
-  
   <!-- WORKS SECTION -->
   <div id="works-section" class="section">
     <div id="scroll-inner">
@@ -907,15 +867,51 @@ a, button, [onclick], .hoverable, #logo-page-header span {
           <div><span class="ex-time">00:00</span> <a href="https://www.instagram.com/cvnthug/" target="_blank" rel="noopener" class="hoverable">Kunthug</a></div>
         </div>
       </div>
+
+      <!-- EXHIBITION 2 -->
+      <div class="exhibition-block" id="exhibition-2">
+        <img class="exhibition-image hoverable" src="assets/Images/Exhibitions/OH/4KOH-1.jpg" alt="4K &amp; Local Service: Oh, I Thought Nothing Could Go Wrong" onclick="openExLightbox(0, 1)">
+        <div class="exhibition-info">
+          <div class="ex-col">
+            <div class="ex-title">Oh, I Thought Nothing Could Go Wrong</div>
+            <span class="ex-viewall hoverable" onclick="openExLightbox(0, 1)">View photos (<span id="ex-count-2">10</span>)</span>
+            <p>4K is back with &ldquo;Oh, I Thought Nothing Could Go Wrong&rdquo;: a special night of performances curated by Simona Coltello and Local Service, in collaboration with Alessandro Veneruso.</p>
+            <p class="ex-details">11th December 2026<br>
+            19.00&ndash;01.00<br>
+            BiM, Viale Pirelli 10, Milano</p>
+            <p>Curated by <a href="https://www.instagram.com/simonacoltello/" target="_blank" rel="noopener" class="hoverable">Simona Coltello</a> &amp; Local Service<br>
+            In collaboration with Alessandro Veneruso</p>
+          </div>
+          <div class="ex-col">
+            <div class="ex-label">Workshop</div>
+            <div><span class="ex-time">17:00</span> Physical Media Preservation, Piracy and Torrenting Workshop w/ <a href="https://www.instagram.com/simonacoltello/" target="_blank" rel="noopener" class="hoverable">Simona Coltello</a> (max 10 spots)</div>
+            <div class="ex-label" style="margin-top:28px;">Audio device powered by</div>
+            <div>C3XBroshuda</div>
+            <div class="ex-label" style="margin-top:28px;">Produced in collaboration with</div>
+            <div><a href="https://www.instagram.com/specificissimo/" target="_blank" rel="noopener" class="hoverable">specificissimo</a></div>
+            <div><a href="https://www.instagram.com/bim_milano/" target="_blank" rel="noopener" class="hoverable">BiM Milano</a></div>
+          </div>
+          <div class="ex-col">
+            <div class="ex-label">With performances by</div>
+            <div><span class="ex-time">19:00</span> yyou &ndash; DJ Set</div>
+            <div><span class="ex-time">20:00</span> Marculedu &ndash; Live interactive performance</div>
+            <div><span class="ex-time">21:00</span> Rose Felicity &ndash; Live</div>
+            <div><span class="ex-time">22:00</span> Spirula &ndash; Live</div>
+            <div><span class="ex-time">23:00</span> Monica Witty &ndash; DJ Set</div>
+            <div><span class="ex-time">00:00</span> <a href="https://www.instagram.com/honey_jazzzz/" target="_blank" rel="noopener" class="hoverable">Honey Jazz</a> &ndash; DJ Set</div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- CELLULA SECTION -->
+  <!-- HIDDEN FOR NOW: CELLULA SECTION
   <div id="cellula-section" class="section">
     <div id="cellula-content">
       <video id="cellula-image" data-src="assets/Images/videocellulateaser.mp4" preload="none" loop muted playsinline></video>
     </div>
   </div>
+  -->
 
   <!-- ABOUT SECTION -->
   <div id="about-section" class="section">
@@ -1034,10 +1030,6 @@ function scrollToSection(id) {
   document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-function showRsvp() {
-  scrollToSection('rsvp-section');
-}
-
 function showWorks() {
   scrollToSection('works-section');
 }
@@ -1059,77 +1051,11 @@ function showCellula() {
 }
 
 // EVENT LISTENERS
-document.getElementById('link-rsvp').addEventListener('click', (e) => { e.preventDefault(); showRsvp(); });
 document.getElementById('link-works').addEventListener('click', (e) => { e.preventDefault(); showWorks(); });
 document.getElementById('link-about').addEventListener('click', (e) => { e.preventDefault(); showAbout(); });
 document.getElementById('link-contact').addEventListener('click', (e) => { e.preventDefault(); showContact(); });
 document.getElementById('link-exhibitions').addEventListener('click', (e) => { e.preventDefault(); showExhibitions(); });
-document.getElementById('link-cellula').addEventListener('click', (e) => { e.preventDefault(); showCellula(); });
-
-// RSVP LOGO - DVD-STYLE BOUNCE
-(function () {
-  const sec = document.getElementById('rsvp-section');
-  const el = document.getElementById('rsvp-bounce-link');
-  const logoImg = document.getElementById('rsvp-bounce');
-  if (!sec || !el || !logoImg) return;
-
-  const SPEED = 130; // px per second
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let x = 0, y = 0, vx = 1, vy = 1, W = 0, H = 0, w = 0, h = 0, TOP = 0;
-  let last = 0, running = false, placed = false;
-
-  function measure() {
-    W = sec.clientWidth; H = sec.clientHeight;
-    TOP = parseFloat(getComputedStyle(sec).paddingTop) || 0; // keep clear of the header
-    w = el.offsetWidth;  h = el.offsetHeight;
-    if (!placed && W && w) {
-      // random start, but always inside the section
-      x = Math.random() * Math.max(W - w, 0);
-      y = TOP + Math.random() * Math.max(H - TOP - h, 0);
-      vx = Math.random() < 0.5 ? 1 : -1;
-      vy = Math.random() < 0.5 ? 1 : -1;
-      placed = true;
-    }
-    x = Math.min(Math.max(x, 0), Math.max(W - w, 0));
-    y = Math.min(Math.max(y, TOP), Math.max(H - h, TOP));
-    el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-  }
-
-  function frame(t) {
-    if (!running) return;
-    const dt = Math.min((t - last) / 1000, 0.05);
-    last = t;
-    x += vx * SPEED * dt;
-    y += vy * SPEED * dt;
-    if (x <= 0)          { x = 0;     vx = 1;  }
-    else if (x + w >= W) { x = W - w; vx = -1; }
-    if (y <= TOP)        { y = TOP;   vy = 1;  }
-    else if (y + h >= H) { y = H - h; vy = -1; }
-    el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-    requestAnimationFrame(frame);
-  }
-
-  function start() {
-    if (running || reduceMotion) return;
-    running = true;
-    last = performance.now();
-    requestAnimationFrame(frame);
-  }
-  function stop() { running = false; }
-
-  if (logoImg.complete) measure(); else logoImg.addEventListener('load', measure);
-  window.addEventListener('resize', measure);
-  window.addEventListener('orientationchange', measure);
-
-  // only animate while the RSVP section is on screen
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver((entries) => {
-      entries.forEach(en => en.isIntersecting ? start() : stop());
-    }, { threshold: 0.05 }).observe(sec);
-  } else {
-    start();
-  }
-})();
+// HIDDEN FOR NOW: document.getElementById('link-cellula').addEventListener('click', (e) => { e.preventDefault(); showCellula(); });
 
 // STAGED VIDEO LOADING
 // 1) the full-screen 4K window loads first, on its own
@@ -1198,42 +1124,67 @@ document.getElementById('logo').addEventListener('click', (e) => {
 });
 
 // EXHIBITION LIGHTBOX
-const exPath = 'assets/Images/Exhibitions/';
-const exhibitionPhotos = [
+// One entry per exhibition: index 0 = Touching Grass, index 1 = Oh, I Thought Nothing Could Go Wrong
+const exhibitionSets = [
+  {
+    path: 'assets/Images/Exhibitions/',
+    photos: [
   'touching-grass.jpg',
-  '4k_elav_07.jpg',
-  '4k_elav_17-2.jpg',
-  '4k_elav_20.jpg',
-  '4k_elav_26.jpg',
-  '4k_elav_27.jpg',
-  '4k_elav_29.jpg',
-  '4k_elav_36.jpg',
-  '4k_elav_37.jpg',
-  '4k_elav_43.jpg',
-  '4k_elav_50.jpg',
-  '4k_elav_90.jpg',
-  '4K_elav_101.jpg',
-  '4K_elav_107.png'
+      '4k_elav_07.jpg',
+      '4k_elav_17-2.jpg',
+      '4k_elav_20.jpg',
+      '4k_elav_26.jpg',
+      '4k_elav_27.jpg',
+      '4k_elav_29.jpg',
+      '4k_elav_36.jpg',
+      '4k_elav_37.jpg',
+      '4k_elav_43.jpg',
+      '4k_elav_50.jpg',
+      '4k_elav_90.jpg',
+      '4K_elav_101.jpg',
+      '4K_elav_107.png'
+    ]
+  },
+  {
+    path: 'assets/Images/Exhibitions/OH/',
+    photos: [
+      '4KOH-1.jpg',
+      '4KOH-2.jpg',
+      '4KOH-3.jpg',
+      '4KOH-4.jpg',
+      '4KOH-5.JPG',
+      '4KOH-6.jpg',
+      '4KOH-7.jpg',
+      '4KOH-8.jpg',
+      '4KOH-9.jpg',
+      '4KOH-10.jpg'
+    ]
+  }
 ];
+let exSet = 0;
 let exIndex = 0;
 
-document.getElementById('ex-count').textContent = exhibitionPhotos.length;
+document.getElementById('ex-count').textContent = exhibitionSets[0].photos.length;
+document.getElementById('ex-count-2').textContent = exhibitionSets[1].photos.length;
 
 function showExPhoto(i) {
-  exIndex = (i + exhibitionPhotos.length) % exhibitionPhotos.length;
+  const set = exhibitionSets[exSet];
+  const n = set.photos.length;
+  exIndex = (i + n) % n;
   const img = document.getElementById('ex-lb-img');
   img.classList.add('loading');
   img.onload = () => img.classList.remove('loading');
-  img.src = exPath + exhibitionPhotos[exIndex];
-  document.getElementById('ex-lb-count').textContent = (exIndex + 1) + ' / ' + exhibitionPhotos.length;
+  img.src = set.path + set.photos[exIndex];
+  document.getElementById('ex-lb-count').textContent = (exIndex + 1) + ' / ' + n;
   // preload neighbours
   [1, -1].forEach(d => {
-    const n = new Image();
-    n.src = exPath + exhibitionPhotos[(exIndex + d + exhibitionPhotos.length) % exhibitionPhotos.length];
+    const pre = new Image();
+    pre.src = set.path + set.photos[(exIndex + d + n) % n];
   });
 }
 
-function openExLightbox(i) {
+function openExLightbox(i, setIndex) {
+  exSet = setIndex || 0;
   document.getElementById('ex-lightbox').classList.add('open');
   document.body.style.overflow = 'hidden';
   showExPhoto(i || 0);
