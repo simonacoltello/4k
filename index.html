@@ -112,38 +112,53 @@ a, button, [onclick], .hoverable, #logo-page-header span {
 
 /* --- 5. ABOUT SECTION --- */
 #about-section {
-  position: relative;
-}
-
-#about-text-inner {
-  width: 100%;
-  padding: 0 30px;
-  box-sizing: border-box;
-  font-size: 11px;
-  line-height: 1.6;
-  color: #6a6a6a;
-  font-family: 'Roboto', Helvetica, Arial, sans-serif;
-  font-weight: 300;
-  text-align: center;
-  display: flex;
+  container-type: inline-size;
   flex-direction: column;
-  align-items: center;
-  gap: 30px;
+  padding: 70px 0 30px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Collage: stesse proporzioni del frame Figma (1359 x 536) */
+#about-stage {
   position: relative;
-  z-index: 5;
+  width: min(100%, calc((100vh - 170px) * 1359 / 536));
+  aspect-ratio: 1359 / 536;
 }
 
-#about-image {
-  max-width: 450px;
-  width: 100%;
+#about-stage img {
+  position: absolute;
+  left: calc(var(--x) / 1359 * 100%);
+  top: calc(var(--y) / 536 * 100%);
+  width: calc(var(--w) / 1359 * 100%);
   height: auto;
-  filter: invert(42%) sepia(0%) saturate(0%) brightness(100%) contrast(88%);
 }
 
-#about-text-content {
-  max-width: 800px;
-  color: #6a6a6a;
+/* le due foto laterali restano attaccate ai bordi dello schermo */
+#about-stage .edge-left { left: calc(50% - 50cqw); }
+#about-stage .edge-right { left: auto; right: calc(50% - 50cqw); }
+
+/* le foto piccole fluttuano piano, ognuna con il suo ritmo */
+@media (prefers-reduced-motion: no-preference) {
+  #about-stage .about-photo {
+    animation: about-float var(--t, 8s) ease-in-out infinite alternate;
+  }
 }
+@keyframes about-float {
+  from { translate: calc(var(--dx, 6px) * -1) calc(var(--dy, 8px) * -1); }
+  to   { translate: var(--dx, 6px) var(--dy, 8px); }
+}
+
+#about-text {
+  margin-top: 8px;
+  padding: 0 30px;
+  font-size: 11px;
+  font-weight: 300;
+  line-height: 1.5;
+  text-align: center;
+}
+#about-text p { margin: 0; }
+#about-text u { text-underline-offset: 2px; }
 
 /* --- 6. CONTACT SECTION --- */
 #contact-section {
@@ -610,7 +625,15 @@ a, button, [onclick], .hoverable, #logo-page-header span {
 
   /* Bigger, more readable text everywhere */
   #top { font-size: 15px; }
-  #about-text-inner { font-size: 15px; }
+  #about-text { font-size: 15px; margin-top: 24px; padding: 0 20px; }
+
+  /* About: collage ricomposto in verticale */
+  #about-stage { width: 100%; aspect-ratio: 390 / 500; }
+  #about-stage .about-photo, #about-stage #about-poster {
+    left: var(--mx); top: var(--my); width: var(--mw); height: auto;
+  }
+  #about-stage .edge-left { left: 0; }
+  #about-stage .edge-right { left: auto; right: 0; }
   #contact-email-content a { font-size: 16px; }
   .modal-info-side h2 { font-size: 15px; }
   .subtitle { font-size: 13px; }
@@ -741,6 +764,26 @@ a, button, [onclick], .hoverable, #logo-page-header span {
 
 <!-- MAIN CONTAINER -->
 <div id="main-container">
+
+  <!-- ABOUT SECTION -->
+  <div id="about-section" class="section">
+    <div id="about-stage">
+      <img class="about-photo" src="assets/Images/About/Rectangle%202037.png" alt="" style="--t:7s;--dx:7px;--dy:9px;animation-delay:-3.5s;--mx:2%;--my:79%;--mw:36%;--x:95;--y:357.5;--w:183.5;--h:122">
+      <img class="about-photo edge-left" src="assets/Images/About/Rectangle%202045.png" alt="" style="--t:11s;--dx:0px;--dy:10px;animation-delay:-5.5s;--mx:0%;--my:32%;--mw:27%;--x:0;--y:152.5;--w:131.5;--h:122">
+      <img class="about-photo" src="assets/Images/About/Rectangle%202038.png" alt="" style="--t:9s;--dx:-8px;--dy:7px;animation-delay:-4.5s;--mx:3%;--my:4%;--mw:40%;--x:201;--y:91.5;--w:183;--h:122">
+      <img class="about-photo edge-right" src="assets/Images/About/Rectangle%202039.png" alt="" style="--t:8s;--dx:0px;--dy:-10px;animation-delay:-4s;--mx:72%;--my:28%;--mw:28%;--x:1194;--y:182;--w:165.5;--h:122">
+      <img class="about-photo" src="assets/Images/About/Rectangle%202043.png" alt="" style="--t:9.5s;--dx:8px;--dy:6px;animation-delay:-4.75s;--mx:30%;--my:70%;--mw:36%;--x:347;--y:305;--w:183.5;--h:122">
+      <img class="about-photo" src="assets/Images/About/Rectangle%202044.png" alt="" style="--t:8.5s;--dx:-5px;--dy:9px;animation-delay:-4.25s;--mx:33%;--my:19%;--mw:34%;--x:559.5;--y:30;--w:183.5;--h:122">
+      <img id="about-poster" src="assets/Images/About/final%204k%20poster%20png.png" alt="4K" style="--mx:-5%;--my:34%;--mw:110%;--x:123;--y:32;--w:1127;--h:465">
+      <img class="about-photo" src="assets/Images/About/Rectangle%202040.png" alt="" style="--t:6.5s;--dx:6px;--dy:-8px;animation-delay:-3.25s;--mx:64%;--my:61%;--mw:34%;--x:874;--y:235.5;--w:183.5;--h:122">
+      <img class="about-photo" src="assets/Images/About/Rectangle%202041.png" alt="" style="--t:10s;--dx:-6px;--dy:8px;animation-delay:-5s;--mx:62%;--my:0%;--mw:36%;--x:1045.5;--y:13;--w:183.5;--h:122.5">
+      <img class="about-photo" src="assets/Images/About/Rectangle%202042.png" alt="" style="--t:7.5s;--dx:-7px;--dy:-9px;animation-delay:-3.75s;--mx:61%;--my:83%;--mw:36%;--x:1081;--y:365.5;--w:183;--h:122">
+    </div>
+    <div id="about-text">
+      <p><u>4K</u> is a Creative Design Studio specialized in Art Documentation.</p>
+      <p><u>Exhibition Photography</u>, <u>Gallery Catalogues</u> &amp; <u>Artist’s Book</u> are its main activities, focusing on delivering high quality and consistent documentation of the client’s work.</p>
+    </div>
+  </div>
 
   <!-- WORKS SECTION -->
   <div id="works-section" class="section">
@@ -912,16 +955,6 @@ a, button, [onclick], .hoverable, #logo-page-header span {
     </div>
   </div>
   -->
-
-  <!-- ABOUT SECTION -->
-  <div id="about-section" class="section">
-    <div id="about-text-inner">
-      <img id="about-image" src="assets/Images/3 circle.png" alt="3 Circles">
-      <div id="about-text-content">
-        4K is a creative design studio specialized in Editorial Design, Event Documentation and Web Design, based in Milan &amp; Copenhagen.
-      </div>
-    </div>
-  </div>
 
   <!-- CONTACT SECTION -->
   <div id="contact-section" class="section">
