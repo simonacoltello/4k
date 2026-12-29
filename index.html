@@ -158,7 +158,6 @@ a, button, [onclick], .hoverable, #logo-page-header span {
   text-align: center;
 }
 #about-text p { margin: 0; }
-#about-text u { text-underline-offset: 2px; }
 
 /* --- 6. CONTACT SECTION --- */
 #contact-section {
@@ -626,6 +625,7 @@ a, button, [onclick], .hoverable, #logo-page-header span {
   /* Bigger, more readable text everywhere */
   #top { font-size: 15px; }
   #about-text { font-size: 15px; margin-top: 24px; padding: 0 20px; }
+  #about-text p + p { margin-top: 1.5em; } /* un rigo vuoto tra le due frasi */
 
   /* About: collage ricomposto in verticale */
   #about-stage { width: 100%; aspect-ratio: 390 / 500; }
@@ -748,6 +748,12 @@ a, button, [onclick], .hoverable, #logo-page-header span {
   }
 }
 
+@media (max-width: 360px) {
+  #top { font-size: 12px; }
+}
+@media (max-width: 768px) {
+  #about-stage #about-poster { left: 30px; width: calc(100% - 60px); }
+}
 </style>
 </head>
 
@@ -759,7 +765,7 @@ a, button, [onclick], .hoverable, #logo-page-header span {
 <!-- TOP BAR -->
 <div id="top">
   <div id="logo"><img src="assets/Logo/logo4k.svg" alt="4K Logo"></div>
-  <div><span id="link-works" class="hoverable">Works</span> &nbsp; <span id="link-exhibitions" class="hoverable">Exhibitions</span> &nbsp; <!-- HIDDEN FOR NOW: <span id="link-cellula" class="hoverable">Cellula</span> &nbsp; --><span id="link-about" class="hoverable">About</span> &nbsp; <span id="link-contact" class="hoverable">Contact</span></div>
+  <div><span id="link-about" class="hoverable">About</span> &nbsp; <span id="link-works" class="hoverable">Works</span> &nbsp; <span id="link-exhibitions" class="hoverable">Exhibitions</span> &nbsp; <!-- HIDDEN FOR NOW: <span id="link-cellula" class="hoverable">Cellula</span> &nbsp; --><span id="link-contact" class="hoverable">Contact</span></div>
 </div>
 
 <!-- MAIN CONTAINER -->
@@ -768,20 +774,20 @@ a, button, [onclick], .hoverable, #logo-page-header span {
   <!-- ABOUT SECTION -->
   <div id="about-section" class="section">
     <div id="about-stage">
-      <img class="about-photo" src="assets/Images/About/Rectangle%202037.png" alt="" style="--t:7s;--dx:7px;--dy:9px;animation-delay:-3.5s;--mx:2%;--my:79%;--mw:36%;--x:95;--y:357.5;--w:183.5;--h:122">
-      <img class="about-photo edge-left" src="assets/Images/About/Rectangle%202045.png" alt="" style="--t:11s;--dx:0px;--dy:10px;animation-delay:-5.5s;--mx:0%;--my:32%;--mw:27%;--x:0;--y:152.5;--w:131.5;--h:122">
-      <img class="about-photo" src="assets/Images/About/Rectangle%202038.png" alt="" style="--t:9s;--dx:-8px;--dy:7px;animation-delay:-4.5s;--mx:3%;--my:4%;--mw:40%;--x:201;--y:91.5;--w:183;--h:122">
-      <img class="about-photo edge-right" src="assets/Images/About/Rectangle%202039.png" alt="" style="--t:8s;--dx:0px;--dy:-10px;animation-delay:-4s;--mx:72%;--my:28%;--mw:28%;--x:1194;--y:182;--w:165.5;--h:122">
-      <img class="about-photo" src="assets/Images/About/Rectangle%202043.png" alt="" style="--t:9.5s;--dx:8px;--dy:6px;animation-delay:-4.75s;--mx:30%;--my:70%;--mw:36%;--x:347;--y:305;--w:183.5;--h:122">
-      <img class="about-photo" src="assets/Images/About/Rectangle%202044.png" alt="" style="--t:8.5s;--dx:-5px;--dy:9px;animation-delay:-4.25s;--mx:33%;--my:19%;--mw:34%;--x:559.5;--y:30;--w:183.5;--h:122">
-      <img id="about-poster" src="assets/Images/About/final%204k%20poster%20png.png" alt="4K" style="--mx:-5%;--my:34%;--mw:110%;--x:123;--y:32;--w:1127;--h:465">
-      <img class="about-photo" src="assets/Images/About/Rectangle%202040.png" alt="" style="--t:6.5s;--dx:6px;--dy:-8px;animation-delay:-3.25s;--mx:64%;--my:61%;--mw:34%;--x:874;--y:235.5;--w:183.5;--h:122">
-      <img class="about-photo" src="assets/Images/About/Rectangle%202041.png" alt="" style="--t:10s;--dx:-6px;--dy:8px;animation-delay:-5s;--mx:62%;--my:0%;--mw:36%;--x:1045.5;--y:13;--w:183.5;--h:122.5">
-      <img class="about-photo" src="assets/Images/About/Rectangle%202042.png" alt="" style="--t:7.5s;--dx:-7px;--dy:-9px;animation-delay:-3.75s;--mx:61%;--my:83%;--mw:36%;--x:1081;--y:365.5;--w:183;--h:122">
+      <img class="about-photo" src="assets/Images/About/Rectangle%202037.png" alt="" style="--t:7s;--dx:7px;--dy:9px;animation-delay:-3.5s;--mx:7.4%;--my:79%;--mw:25.2%;--x:95;--y:357.5;--w:183.5;--h:122">
+      <img class="about-photo edge-left" src="assets/Images/About/Rectangle%202045.png" alt="" style="--t:11s;--dx:0px;--dy:10px;animation-delay:-5.5s;--mx:4.1%;--my:32%;--mw:18.9%;--x:0;--y:152.5;--w:131.5;--h:122">
+      <img class="about-photo" src="assets/Images/About/Rectangle%202038.png" alt="" style="--t:9s;--dx:-8px;--dy:7px;animation-delay:-4.5s;--mx:9.0%;--my:4%;--mw:28.0%;--x:201;--y:91.5;--w:183;--h:122">
+      <img class="about-photo edge-right" src="assets/Images/About/Rectangle%202039.png" alt="" style="--t:8s;--dx:0px;--dy:-10px;animation-delay:-4s;--mx:76.2%;--my:28%;--mw:19.6%;--x:1194;--y:182;--w:165.5;--h:122">
+      <img class="about-photo" src="assets/Images/About/Rectangle%202043.png" alt="" style="--t:9.5s;--dx:8px;--dy:6px;animation-delay:-4.75s;--mx:35.4%;--my:70%;--mw:25.2%;--x:347;--y:305;--w:183.5;--h:122">
+      <img class="about-photo" src="assets/Images/About/Rectangle%202044.png" alt="" style="--t:8.5s;--dx:-5px;--dy:9px;animation-delay:-4.25s;--mx:38.1%;--my:19%;--mw:23.8%;--x:559.5;--y:30;--w:183.5;--h:122">
+      <img id="about-poster" src="assets/Images/About/final%204k%20poster%20png.png" alt="4K" style="--mx:-8%;--my:34%;--mw:116%;--x:123;--y:32;--w:1127;--h:465">
+      <img class="about-photo" src="assets/Images/About/Rectangle%202040.png" alt="" style="--t:6.5s;--dx:6px;--dy:-8px;animation-delay:-3.25s;--mx:69.1%;--my:61%;--mw:23.8%;--x:874;--y:235.5;--w:183.5;--h:122">
+      <img class="about-photo" src="assets/Images/About/Rectangle%202041.png" alt="" style="--t:10s;--dx:-6px;--dy:8px;animation-delay:-5s;--mx:67.4%;--my:0%;--mw:25.2%;--x:1045.5;--y:13;--w:183.5;--h:122.5">
+      <img class="about-photo" src="assets/Images/About/Rectangle%202042.png" alt="" style="--t:7.5s;--dx:-7px;--dy:-9px;animation-delay:-3.75s;--mx:66.4%;--my:83%;--mw:25.2%;--x:1081;--y:365.5;--w:183;--h:122">
     </div>
     <div id="about-text">
-      <p><u>4K</u> is a Creative Design Studio specialized in Art Documentation.</p>
-      <p><u>Exhibition Photography</u>, <u>Gallery Catalogues</u> &amp; <u>Artist’s Book</u> are its main activities, focusing on delivering high quality and consistent documentation of the client’s work.</p>
+      <p>4K is a Creative Design Studio specialized in Art Documentation.</p>
+      <p>Exhibition Photography, Gallery Catalogues &amp; Artist’s Book are its main activities, focusing on delivering high quality and consistent documentation of the client’s work.</p>
     </div>
   </div>
 
@@ -959,7 +965,7 @@ a, button, [onclick], .hoverable, #logo-page-header span {
   <!-- CONTACT SECTION -->
   <div id="contact-section" class="section">
     <div id="contact-email-content">
-      <a href="mailto:4kstudiohd@gmail.com" class="hoverable">4kstudiohd@gmail.com</a>
+      <a href="mailto:info@4kultrahd.eu" class="hoverable">info@4kultrahd.eu</a>
     </div>
   </div>
 
@@ -1559,5 +1565,39 @@ document.addEventListener('touchend', () => {
 });
 </script>
 
+<script>
+// ABOUT: scorrendo giù le foto piccole si aprono verso l'esterno
+(function () {
+  const section = document.getElementById('about-section');
+  const photos = section.querySelectorAll('.about-photo');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let waiting = false;
+
+  function update() {
+    waiting = false;
+    const r = section.getBoundingClientRect();
+    const p = calm.matches ? 0 : Math.min(Math.max((-r.top - Math.max(r.height - innerHeight, 0)) / (innerHeight * 0.8), 0), 1);
+
+    photos.forEach((img, i) => {
+      // direzione: dal centro del collage verso la foto
+      const stage = img.parentElement;
+      const dx = (img.offsetLeft + img.offsetWidth / 2) / stage.offsetWidth - 0.5;
+      const dy = (img.offsetTop + img.offsetHeight / 2) / stage.offsetHeight - 0.5;
+      const speed = 0.7 + (i % 3) * 0.3; // velocità diverse = profondità
+      img.style.transform =
+        `translate(${dx * p * speed * 60}vw, ${dy * p * speed * 30}vh) scale(${1 + p * (speed - 0.7) * 0.5})`;
+      img.style.opacity = 1 - p * p;
+    });
+  }
+
+  function request() {
+    if (!waiting) { waiting = true; requestAnimationFrame(update); }
+  }
+  // capture: funziona sia se scorre la pagina sia un contenitore interno
+  document.addEventListener('scroll', request, { capture: true, passive: true });
+  window.addEventListener('resize', request);
+  update();
+})();
+</script>
 </body>
 </html>
